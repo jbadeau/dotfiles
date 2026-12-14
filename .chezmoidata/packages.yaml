@@ -1,0 +1,43 @@
+# Homebrew packages installed by .chezmoiscripts/run_onchange_before_10-install-packages.sh.tmpl.
+# Edit these lists, then `chezmoi apply` installs anything new.
+# mise is only used per project (each repo's mise.toml), not globally.
+packages:
+  brews:
+    - bat          # cat with syntax highlighting
+    - chezmoi
+    - eza          # modern ls
+    - fd           # fast find
+    - fzf          # fuzzy finder (Ctrl-R history, Ctrl-T files)
+    - gh
+    - git          # newer than Apple's git
+    - git-delta    # readable git diffs
+    - jq
+    - mas          # Mac App Store CLI
+    - mise
+    - ripgrep      # fast grep (rg)
+    - starship     # prompt
+    - utiluti      # set default apps
+    - yq
+    - zoxide       # `z <dir>` jumps to frequent directories
+  casks:
+    - 1password
+    - 1password-cli
+    - citrix-workspace
+    - claude
+    - claude-code
+    - codex
+    - discord
+    - font-jetbrains-mono-nerd-font
+    - google-chrome
+    - intellij-idea
+    - logi-options+
+    - mattermost
+    - orbstack
+    - raycast
+    - stats
+    - the-unarchiver
+    - visual-studio-code
+    - vlc
+    - webex
+    - whatsapp
+    - zoom

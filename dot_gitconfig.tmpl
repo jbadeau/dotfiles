@@ -1,0 +1,58 @@
+[user]
+	name = {{ .name }}
+	email = {{ .email }}
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[alias]
+	s = status -sb
+	l = log --graph --pretty=format:'%C(red)%h%C(reset) -%C(yellow)%d%C(reset) %s %C(green)(%cr) %C(bold blue)<%an>%C(reset)' --abbrev-commit
+	pf = push --force-with-lease
+	amend = commit --amend --no-edit
+	aliases = config --get-regexp ^alias\\.
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true   # n / N jump between files
+[merge]
+	conflictStyle = zdiff3
+[init]
+	defaultBranch = main
+[branch]
+	sort = -committerdate
+[column]
+	ui = auto
+[commit]
+	verbose = true
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	renames = true
+[fetch]
+	prune = true
+	pruneTags = true
+[help]
+	autocorrect = prompt
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+	followTags = true
+[rebase]
+	autoSquash = true
+	autoStash = true
+[rerere]
+	enabled = true
+	autoupdate = true
+[tag]
+	sort = version:refname
+
+# Machine-specific or private settings (work email, extra credentials) go in
+# ~/.gitconfig.local, which is NOT in the dotfiles repo. Keep this last so it wins.
+[include]
+	path = ~/.gitconfig.local

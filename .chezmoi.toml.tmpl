@@ -1,0 +1,9 @@
+{{- /* Asked once per machine on `chezmoi init`; answers are saved to ~/.config/chezmoi/chezmoi.toml */ -}}
+{{- $name  := promptStringOnce . "name"  "Full name for git" -}}
+{{- $email := promptStringOnce . "email" "Email for git" -}}
+
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
+[data]
+  name  = {{ $name | quote }}
+  email = {{ $email | quote }}

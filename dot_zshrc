@@ -1,0 +1,25 @@
+eval "$(mise activate zsh)"
+
+# Put ~/.local/bin on PATH
+export PATH="$HOME/.local/bin:$PATH"
+
+# History: large, shared between terminal tabs, no duplicates.
+# Start a command with a space to keep it out of history (e.g. one with a token).
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY          # all tabs share one history
+setopt EXTENDED_HISTORY       # save timestamps
+setopt HIST_IGNORE_ALL_DUPS   # drop older duplicates of a command
+setopt HIST_IGNORE_SPACE      # skip commands starting with a space
+setopt HIST_REDUCE_BLANKS
+
+# Shell tools (installed via packages.yaml)
+eval "$(starship init zsh)"   # prompt
+eval "$(zoxide init zsh)"     # z <dir>
+source <(fzf --zsh)           # Ctrl-R history search, Ctrl-T file picker, Alt-C cd
+
+alias ls='eza'
+alias ll='eza -l --git --group-directories-first'
+alias la='eza -la --git --group-directories-first'
+alias cat='bat --paging=never'   # plain output when piped, so scripts are unaffected

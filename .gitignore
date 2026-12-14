@@ -1,0 +1,14 @@
+.idea/
+.DS_Store
+
+# Safety net: never commit secrets
+id_*
+!id_*.pub
+*.pem
+*.key
+*.p12
+.env
+.env.*
+hosts.yml
+.claude.json
+.gitconfig.local
